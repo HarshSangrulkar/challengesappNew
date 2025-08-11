@@ -1,0 +1,73 @@
+Spring framework - opensource java framework
+Spring features:
+    1. invesion of control - spring manages lifecycle and configuration of application objects
+    2. data access
+    3. mvc framework
+    4. transaction management
+    5. security
+
+Spring Arcitecture
+    1. Presentation Layer - display data and application features to the users. All controller classes reside in the Layer
+    2. Service Layer - business logic resides here. 
+    3. Data access Layer - all respository classes reside here
+
+    Browser -> Controller -> Service -> Repository -> Database
+
+Lecture: https://youtu.be/0T1ab4WsLO4?si=Y8vXthSS_ieZ9Azn
+
+GET /challenges - get all challenges
+GET /challenges/{month} - get challenge for specific month
+POST /challenges - create a challenge
+PUT /challenges/{id} - update a challenge
+DELETE /challenges/{id} - delete a challenge
+
+Springboot Setup:
+    1. Extension - Java Extension Pack, Springboot Extension Pack
+    2. Create Java Project - Springboot, Maven, Language: Java'17 or Java'21
+    3. Group Id: 
+    4. Artifact: 
+    5. Jar
+    6. choose dependencies
+    7. choose folder to run application.
+
+https://chatgpt.com/c/68999021-31b4-832a-b644-343cb414b26d
+
+Layers Used in Our Code
+
+1. Model (Entity)
+
+    Represents data in our application (usually maps to a database table).
+    Example: Challenge with id, title, description, month.
+    Stored in model package.
+
+2. Repository Layer
+
+    Handles all database operations (CRUD).
+    In Spring, we don’t need to write SQL for basic operations — we use JpaRepository.
+    Stored in repository package.
+
+3. Service Layer
+
+    Contains business logic (rules, validation, transformations before/after DB access).
+    Acts as a bridge between the Controller and Repository.
+    Stored in service package (and optionally service.impl for implementations).
+
+4. Controller Layer
+
+    Handles HTTP requests & responses.
+    Calls Service Layer for work, then sends results back to the client (as JSON).
+    Stored in controller package.
+
+5. Main Application Class
+
+    Bootstraps the Spring Boot application.
+    Stored at the root package.
+
+Annotations
+
+Model (Entity) Layer
+    @Entity → Marks the class as a JPA entity (maps to DB table).
+    @Id → Marks primary key.
+    @GeneratedValue(strategy = GenerationType.IDENTITY) → Auto-increment primary key.
+    @Data → (Lombok) Generates getters, setters, equals(), hashCode(), toString().
+    @NoArgsConstructor, @AllArgsConstructor, @Builder → (Lombok) For object creation.
